@@ -9,12 +9,17 @@ namespace ZedZone.BountifulForage.Patches
     {
         public TerrainObjectAttr Attr;
         public Il2CppSystem.Collections.Generic.List<int> OriginalList;
+        public ForageNotificationBatch NotificationBatch;
     }
 
     internal static class ForageSwapHelper
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
-        internal static OutputListSwapState TryBeginSwap(TerrainObjectAttr attr, bool isChopping, string sourceTag)
+        internal static OutputListSwapState TryBeginSwap(
+            TerrainObjectAttr attr,
+            bool isChopping,
+            string sourceTag,
+            bool trackNotifications)
         {
             if (!BountifulForageRules.IsAliveIl2Cpp(attr))
                 return null;
@@ -68,7 +73,8 @@ namespace ZedZone.BountifulForage.Patches
             return new OutputListSwapState
             {
                 Attr = attr,
-                OriginalList = origList
+                OriginalList = origList,
+                NotificationBatch = trackNotifications ? ForageNotificationTracker.BeginScope() : null
             };
         }
 
@@ -76,9 +82,20 @@ namespace ZedZone.BountifulForage.Patches
         internal static void EndSwap(OutputListSwapState state)
         {
             if (state == null) return;
-            if (BountifulForageRules.IsAliveIl2Cpp(state.Attr))
+            try
             {
-                state.Attr.outputItemList = state.OriginalList;
+                if (BountifulForageRules.IsAliveIl2Cpp(state.Attr))
+                {
+                    state.Attr.outputItemList = state.OriginalList;
+                }
+            }
+            finally
+            {
+                if (state.NotificationBatch != null)
+                {
+                    ForageNotificationTracker.EndScopeAndFlush(state.NotificationBatch);
+                    state.NotificationBatch = null;
+                }
             }
         }
 
@@ -120,7 +137,7 @@ namespace ZedZone.BountifulForage.Patches
                 var plant = __instance.TryCast<TerrainObject_Plant>();
                 if (!BountifulForageRules.IsAliveUnity(plant)) return;
 
-                __state = ForageSwapHelper.TryBeginSwap(plant.attr, isChopping: false, sourceTag: "PickPlant");
+                __state = ForageSwapHelper.TryBeginSwap(plant.attr, isChopping: false, sourceTag: "PickPlant", trackNotifications: true);
             }
             catch (Exception ex)
             {
@@ -158,7 +175,7 @@ namespace ZedZone.BountifulForage.Patches
                 var collectible = __instance.TryCast<TerrainObject_Collectible>();
                 if (!BountifulForageRules.IsAliveUnity(collectible)) return;
 
-                __state = ForageSwapHelper.TryBeginSwap(collectible.attr, isChopping: false, sourceTag: "CollectBush");
+                __state = ForageSwapHelper.TryBeginSwap(collectible.attr, isChopping: false, sourceTag: "CollectBush", trackNotifications: true);
             }
             catch (Exception ex)
             {
@@ -200,7 +217,7 @@ namespace ZedZone.BountifulForage.Patches
                 if (attr.id != BountifulForageRules.AttrIdBush)
                     return;
 
-                __state = ForageSwapHelper.TryBeginSwap(attr, isChopping: true, sourceTag: "ChopBush");
+                __state = ForageSwapHelper.TryBeginSwap(attr, isChopping: true, sourceTag: "ChopBush", trackNotifications: false);
             }
             catch (Exception ex)
             {

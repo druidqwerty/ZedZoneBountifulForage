@@ -6,9 +6,9 @@
   "fatal": null,
   "checks": [
     {
-      "name": "Patches.AppliedAtLeast10",
+      "name": "Patches.AppliedAtLeast11",
       "ok": true,
-      "detail": "applied=10"
+      "detail": "applied=11"
     },
     {
       "name": "Patches.ZeroFailures",

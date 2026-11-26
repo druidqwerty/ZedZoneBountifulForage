@@ -10,10 +10,12 @@ $labRoot = Join-Path $env:TEMP ("zz-bf-live-lab-" + (Get-Date -Format "yyyyMMdd-
 
 Write-Host "=== 1. Build BountifulForage + normalize AssemblyRef 0.0.0.0 ==="
 dotnet build "$projDir\BountifulForage.csproj" -c Release
+if ($LASTEXITCODE -ne 0) { throw "BountifulForage build failed!" }
 & $normScript -DllPath "$projDir\bin\BountifulForage.dll"
 
 Write-Host "=== 2. Build TestHarness ==="
 dotnet build "$projDir\tools\TestHarness\TestHarness.csproj" -c Release
+if ($LASTEXITCODE -ne 0) { throw "TestHarness build failed!" }
 
 Write-Host "=== 3. Install mod + temporary test harness ==="
 New-Item -ItemType Directory -Force -Path $modInstallDir | Out-Null

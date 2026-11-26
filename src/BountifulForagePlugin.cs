@@ -12,7 +12,7 @@ namespace ZedZone.BountifulForage
     {
         public const string PluginGuid = "com.druid.zedzone.bountifulforage";
         public const string PluginName = "Bountiful Forage";
-        public const string PluginVersion = "1.0.0";
+        public const string PluginVersion = "1.0.1";
 
         internal static ManualLogSource Logger;
         internal static Harmony HarmonyInstance;

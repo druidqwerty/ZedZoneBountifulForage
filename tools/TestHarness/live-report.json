@@ -1,7 +1,7 @@
 {
   "phase": "live-world",
   "gameVersion": "1.0.22",
-  "passed": 15,
+  "passed": 18,
   "failed": 0,
   "fatal": null,
   "checks": [
@@ -13,7 +13,7 @@
     {
       "name": "Live.PatchesZeroFailures",
       "ok": true,
-      "detail": "applied=10, failed=0"
+      "detail": "applied=11, failed=0"
     },
     {
       "name": "Live.CranberryExact5",
@@ -21,9 +21,19 @@
       "detail": "gained=5, attrListRestored=1/1"
     },
     {
+      "name": "Live.CranberrySideNoticeExact5",
+      "ok": true,
+      "detail": "found=True, repeat=5, text=\u0027[Cranberries]  added to inventory x5\u0027"
+    },
+    {
+      "name": "Live.CranberryCumulativeSideNotice8",
+      "ok": true,
+      "detail": "gained=3, repeat=8, text=\u0027[Cranberries]  added to inventory x8\u0027"
+    },
+    {
       "name": "Live.BlueberryDefault3To7",
       "ok": true,
-      "detail": "gained=6, attrListRestored=1/1"
+      "detail": "gained=3, attrListRestored=1/1"
     },
     {
       "name": "Live.Prunella4To6",
@@ -38,12 +48,17 @@
     {
       "name": "Live.RadiantFruitStrictlyOne",
       "ok": true,
-      "detail": "gained=1, origListCount=1, protectedSkips=1"
+      "detail": "gained=1, origListCount=1, protectedSkips=1, sideRepeat=1, text=\u0027[Radiant Fruit]  added to inventory\u0027"
     },
     {
       "name": "Live.BushCollectExact4Each",
       "ok": true,
       "detail": "wood=\u002B4, twig=\u002B4, fibre=\u002B4, attrListRestored=6/6"
+    },
+    {
+      "name": "Live.BushSideNoticesExactCounts",
+      "ok": true,
+      "detail": "wood=(4:\u0027[Wood]  added to inventory x4\u0027), twig=(4:\u0027[Twig]  added to inventory x4\u0027), fibre=(10:\u0027[Plant Fibre]  added to inventory x10\u0027)"
     },
     {
       "name": "Live.BushChopOnExact5Each",
@@ -58,7 +73,7 @@
     {
       "name": "Live.TelemetryPopulated",
       "ok": true,
-      "detail": "events=9, lastAttr=22, lastTotal=6"
+      "detail": "events=10, lastAttr=22, lastTotal=7"
     },
     {
       "name": "LiveUI.MenuOpenRU",

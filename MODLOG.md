@@ -1,5 +1,21 @@
 # Bountiful Forage (`com.druid.zedzone.bountifulforage`) — MODLOG
 
+## 1.0.1 — 2026-11-26
+- **Фикс бокового счётчика оповещений подбора (`ForageNotificationTracker.cs`):**
+  - **Причина:** нативный `SystemNotificationPanel.ShowNotification` отсекает одинаковые строки в одном кадре через `notificationTempSet` (очищается 1 раз за кадр в `Update()`). При сборе куста (`TerrainObject_Plant.PickPlant` / `TerrainObject_Collectible.OnCollectActionFinish`) все 3–7 вызовов `GameController.TryAddItemToCharacter` выполнялись в одном кадре, поэтому 2-й и последующие вызовы глотались `notificationTempSet` и боковое оповещение показывало обычную строку без множителя (`xN`), хотя в инвентарь падал весь объём.
+  - **Решение:** добавлен 11-й Harmony-патч `GameController.TryAddItemToCharacter` (примитивный ABI `ptr, ptr, bool, bool -> bool`, без структур и без патча `Nullable<Color>`), активный строго внутри области сбора `PickPlant` / `OnCollectActionFinish`:
+    - Первый предмет каждого типа проходит нативно (создаёт/увеличивает плашку, 1× SFX, 1 строка лога), из `notificationTempSet` снимается точный локализованный ключ.
+    - Предметы `2..N` подавляют дубль звука и спам строк, считая только реально добавленные в инвентарь (`__result == true`).
+    - В `Finalizer` вызывается нативный `SystemNotificationUI.AddRepeat()` с накопленным `repeatCount` (точное отображение `x5`, `x4`, накопительное сложение `5+3 -> x8` при сборе подряд, нативная ширина плашки и 1 подсветка), а строка в `InformationMassagePanel` сводится к одному итоговому `... xN`.
+    - При частичном переполнении инвентаря (например, 2 влезло, 3 упало на землю) боковое оповещение показывает точное число попавших в инвентарь (`x2`) и 1× «Инвентарь полон».
+    - **Сияющий плод (`ID 1000` / предмет `208`)** не попадает в область подмены и остаётся строго нативным `1` шт.
+- **Верификация (`v1.0.1`, ZED ZONE патч `1.0.22`):**
+  - Замороженная сборка `BountifulForage.dll`: SHA-256 `dd602f15f11730c7129c556250e828ce89c6a8c9c3905937e438554701b90539` (`Assembly-CSharp` ref `0.0.0.0`).
+  - **11/11** Harmony-патчей (`failed=0`), `0` ошибок `BountifulForage` в логах.
+  - **Фаза 1 (Headless):** **34/34** PASS.
+  - **Фаза 2 (живой мир `Gaming`):** **18/18** PASS — подтверждены реальные боковые оповещения `SystemNotificationPanel`: `[Cranberries] added to inventory x5` → второй куст `+3` → `x8`, `[Blueberry] added to inventory x10` (`3+7`), `[Prunella] added to inventory x5`, `[Wood] added to inventory x4`, `[Twig] added to inventory x4`, `[Plant Fibre] added to inventory x10` (`6+4`), **`[Radiant Fruit] added to inventory` (строго `repeat=1`)**; визуальная проверка `notifications_proof.png` (`RU`/`EN`/`ZH` меню `errors=0`).
+  - **Save-Guard:** `8 386 / 8 386` файлов `GameData` побайтово неизменны (`temp_artifacts: []`).
+
 ## 1.0.0 — 2026-11-26
 - **Заказчик:** специально по заказу для пользователя `6VaN4!K96`.
 - **Цель:** сделать лутание диких кустов ягод, травяных кустов и обычных кустов в ZED ZONE логичным — настраиваемый случайный выход **`3–7` шт.** (по умолчанию) вместо ванильной 1 штуки, при **жёсткой неизменяемой защите Сияющего плода (`ID 1000` / предмет `208`)**, который всегда остаётся строго `1` шт. как в ванилле.

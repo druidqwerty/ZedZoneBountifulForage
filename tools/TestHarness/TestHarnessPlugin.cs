@@ -143,7 +143,7 @@ namespace ZTestBountifulForage
             BountifulForageConfig.ResetToDefaults();
 
             // 1. Patch summary
-            Check("Patches.AppliedAtLeast10", BountifulForagePlugin.AppliedPatchCount >= 10, $"applied={BountifulForagePlugin.AppliedPatchCount}");
+            Check("Patches.AppliedAtLeast11", BountifulForagePlugin.AppliedPatchCount >= 11, $"applied={BountifulForagePlugin.AppliedPatchCount}");
             Check("Patches.ZeroFailures", BountifulForagePlugin.FailedPatchCount == 0, $"failed={BountifulForagePlugin.FailedPatchCount}");
 
             // 2. Live DB verification (all 6 target IDs exist in Patch 1.0.22+)
@@ -374,14 +374,22 @@ namespace ZTestBountifulForage
                 }
                 if (Time.realtimeSinceStartup - _worldReadyAt < 3.5f)
                     return;
-                if (!BountifulForageRuntimeGate.IsGameplayWorldReady() && Time.realtimeSinceStartup - _worldReadyAt < 20f)
+                if (!BountifulForageRuntimeGate.IsGameplayWorldReady() && Time.realtimeSinceStartup - _worldReadyAt < 45f)
                     return;
 
                 var player = gc.playerCharacter;
                 if (_stage == 0)
                 {
                     RunLiveForageChecks(gc, player);
+                    _stage = 10; // let 12-frame slide-in of SystemNotificationUI complete before capturing side-notification PNG
+                    _stageFrames = 0;
+                    return;
+                }
 
+                _stageFrames++;
+                if (_stage == 10 && _stageFrames == 18)
+                {
+                    ScreenCapture.CaptureScreenshot(Path.Combine(TestHarnessPlugin.ScreenshotDir, "notifications_ru.png"));
                     // Stage 1: render RU settings window with real telemetry populated!
                     BountifulForageConfig.ResetToDefaults();
                     BountifulForageConfig.Language.Value = "ru";
@@ -390,8 +398,9 @@ namespace ZTestBountifulForage
                     _stageFrames = 0;
                     return;
                 }
+                if (_stage == 10)
+                    return;
 
-                _stageFrames++;
                 if (_stage == 1 && _stageFrames == 6)
                 {
                     ScreenCapture.CaptureScreenshot(Path.Combine(TestHarnessPlugin.ScreenshotDir, "menu_ru.png"));
@@ -446,11 +455,36 @@ namespace ZTestBountifulForage
             }
         }
 
+        private static bool TryGetSideNotice(int itemId, out int repeatCount, out string text)
+        {
+            repeatCount = 0;
+            text = null;
+            var itemAttr = ItemManager.instance != null ? ItemManager.instance.GetItemAttrById(itemId) : null;
+            string itemName = itemAttr != null ? itemAttr.ItemName : null;
+            var panel = SystemNotificationPanel._instance;
+            if (panel == null || panel.Pointer == IntPtr.Zero || panel.activeNotifications == null || string.IsNullOrEmpty(itemName))
+                return false;
+
+            foreach (var kv in panel.activeNotifications)
+            {
+                var ui = kv.Value;
+                if (ui == null || ui.Pointer == IntPtr.Zero) continue;
+                string key = kv.Key ?? "";
+                if (key.IndexOf(itemName, StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    repeatCount = ui.repeatCount;
+                    text = ui.text != null ? ui.text.text : key;
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private void RunLiveForageChecks(GameController gc, HumanCharacterController player)
         {
             string gateReason = BountifulForageRuntimeGate.GetNotReadyReason();
             Check("Live.RuntimeGateReady", gateReason == null, gateReason ?? "ok");
-            Check("Live.PatchesZeroFailures", BountifulForagePlugin.AppliedPatchCount >= 10 && BountifulForagePlugin.FailedPatchCount == 0,
+            Check("Live.PatchesZeroFailures", BountifulForagePlugin.AppliedPatchCount >= 11 && BountifulForagePlugin.FailedPatchCount == 0,
                 $"applied={BountifulForagePlugin.AppliedPatchCount}, failed={BountifulForagePlugin.FailedPatchCount}");
 
             BountifulForageRules.ResetTelemetry();
@@ -470,7 +504,7 @@ namespace ZTestBountifulForage
             }
             catch { }
 
-            // --- 1. Cranberry (ID 21) via real TerrainObject_Plant.PickPlant ---
+            // --- 1. Cranberry (ID 21) via real TerrainObject_Plant.PickPlant (exact 5) + side notification check ---
             {
                 var prefab = FindPlantPrefab(21);
                 var attr = gc.GetTerrainObjectAttrById(21);
@@ -478,6 +512,8 @@ namespace ZTestBountifulForage
                 BountifulForageConfig.BerriesMin.Value = 5;
                 BountifulForageConfig.BerriesMax.Value = 5;
                 int before = CountItemEverywhere(player, 201);
+                int infoBefore = InformationMassagePanel._instance != null && InformationMassagePanel._instance.historyLines != null
+                    ? InformationMassagePanel._instance.historyLines.Count : 0;
                 var inst = UnityEngine.Object.Instantiate(prefab, player.transform.position, Quaternion.identity);
                 inst.attr = attr;
                 inst.currentChunkData = chunk;
@@ -486,6 +522,36 @@ namespace ZTestBountifulForage
                 int gained = after - before;
                 Check("Live.CranberryExact5", gained == 5 && attr.outputItemList.Count == origListCount,
                     $"gained={gained}, attrListRestored={attr.outputItemList.Count}/{origListCount}");
+
+                bool foundNotice = TryGetSideNotice(201, out int rep5, out string txt5);
+                Check("Live.CranberrySideNoticeExact5", foundNotice && rep5 == 5 && !string.IsNullOrEmpty(txt5) && txt5.EndsWith("5"),
+                    $"found={foundNotice}, repeat={rep5}, text='{txt5}'");
+
+                var infoPanel = InformationMassagePanel._instance;
+                if (infoPanel != null && infoPanel.historyLines != null && infoPanel.historyLines.Count > infoBefore)
+                {
+                    int deltaLines = infoPanel.historyLines.Count - infoBefore;
+                    string lastLine = infoPanel.historyLines[infoPanel.historyLines.Count - 1];
+                    Check("Live.CranberryInfoLogSummarized", deltaLines <= 2 && !string.IsNullOrEmpty(lastLine) && lastLine.EndsWith("5"),
+                        $"deltaLines={deltaLines}, lastLine='{lastLine}'");
+                }
+            }
+
+            // --- 1b. Second Cranberry (ID 21) right after (exact 3) -> cumulative side notification 5 + 3 = 8 ---
+            {
+                var prefab = FindPlantPrefab(21);
+                var attr = gc.GetTerrainObjectAttrById(21);
+                BountifulForageConfig.BerriesMin.Value = 3;
+                BountifulForageConfig.BerriesMax.Value = 3;
+                int before = CountItemEverywhere(player, 201);
+                var inst = UnityEngine.Object.Instantiate(prefab, player.transform.position, Quaternion.identity);
+                inst.attr = attr;
+                inst.currentChunkData = chunk;
+                inst.PickPlant(null);
+                int gained = CountItemEverywhere(player, 201) - before;
+                bool foundNotice = TryGetSideNotice(201, out int rep8, out string txt8);
+                Check("Live.CranberryCumulativeSideNotice8", gained == 3 && foundNotice && rep8 == 8 && !string.IsNullOrEmpty(txt8) && txt8.EndsWith("8"),
+                    $"gained={gained}, repeat={rep8}, text='{txt8}'");
             }
 
             // --- 2. Blueberry (ID 22) via real PickPlant with default 3..7 ---
@@ -554,8 +620,10 @@ namespace ZTestBountifulForage
                 inst.PickPlant(null);
                 int after = CountItemEverywhere(player, 208);
                 int gained = after - before;
-                Check("Live.RadiantFruitStrictlyOne", gained == 1 && attr.outputItemList.Count == 1 && BountifulForageRules.ProtectedRadiantSkips >= 1,
-                    $"gained={gained}, origListCount={origListCount}, protectedSkips={BountifulForageRules.ProtectedRadiantSkips}");
+                bool foundRad = TryGetSideNotice(208, out int repRad, out string txtRad);
+                Check("Live.RadiantFruitStrictlyOne", gained == 1 && attr.outputItemList.Count == 1 && BountifulForageRules.ProtectedRadiantSkips >= 1
+                    && foundRad && repRad == 1,
+                    $"gained={gained}, origListCount={origListCount}, protectedSkips={BountifulForageRules.ProtectedRadiantSkips}, sideRepeat={repRad}, text='{txtRad}'");
             }
 
             // --- 6. Bush (ID 0) hand-collect via real TerrainObject_Collectible.OnCollectActionFinish ---
@@ -579,6 +647,13 @@ namespace ZTestBountifulForage
                 int df = CountItemEverywhere(player, 23) - f0;
                 Check("Live.BushCollectExact4Each", dw == 4 && dt == 4 && df == 4 && attr.outputItemList.Count == origListCount,
                     $"wood=+{dw}, twig=+{dt}, fibre=+{df}, attrListRestored={attr.outputItemList.Count}/{origListCount}");
+
+                bool fw = TryGetSideNotice(0, out int rw, out string tw);
+                bool ft = TryGetSideNotice(20, out int rt, out string tt);
+                bool ff = TryGetSideNotice(23, out int rf, out string tf);
+                // Fibre already received 6 from Ramie above, so cumulative Fibre side toast must be 6 + 4 = 10!
+                Check("Live.BushSideNoticesExactCounts", fw && rw == 4 && ft && rt == 4 && ff && rf == 10,
+                    $"wood=({rw}:'{tw}'), twig=({rt}:'{tt}'), fibre=({rf}:'{tf}')");
             }
 
             // --- 7. Bush (ID 0) chopping via real GenerateDestroyedItems (On vs Off) ---

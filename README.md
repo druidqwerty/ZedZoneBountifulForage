@@ -6,7 +6,7 @@ Enjoy the mod? [Support development on Boosty](https://boosty.to/lrgpp).
 
 [Русская версия (README_RU.md)](README_RU.md) · [中文说明 (README_CN.md)](README_CN.md) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846246207)
 
-# ZED ZONE: Bountiful Forage (`v1.0.0`)
+# ZED ZONE: Bountiful Forage (`v1.0.1`)
 
 A BepInEx 6 IL2CPP code mod for **ZED ZONE** that makes foraging wild berries, herbs, and bushes logical: instead of getting only 1 berry from an entire bush, each plant drops a configurable random amount (default **`3–7`**) — while **permanently protecting Radiant Fruit (`ID 1000`) at vanilla `1`**.
 
@@ -22,6 +22,7 @@ A BepInEx 6 IL2CPP code mod for **ZED ZONE** that makes foraging wild berries, h
   - Independent enable toggles and `Min`/`Max` sliders (`1..30`) with `-`/`+` buttons for Berries, Herbs, and Bushes.
   - Instant `RU` / `EN` / `ZH` language switcher, automatic 1080p–4K DPI scaling, player mouse/attack input gating under the window, instant apply & auto-save without restarting.
 - **Config File:** `BepInEx/config/com.druid.zedzone.bountifulforage.cfg` (including customizable `MenuHotkey`).
+- **Accurate Side Pickup Notifications (`v1.0.1`):** fixes ZED ZONE's same-frame toast deduplication so the side pickup notification displays the real harvested count (e.g. `x5`, `x4`, cumulative `x8`) matching what actually entered your inventory, with clean single SFX and zero message log spam.
 - **Safe Overflow & Multiplayer Compatible:** uses native `TryAddItemToCharacter(..., dropOnFail: true)` and `NetTerrainSync.ReportRemoved`; overflow items drop safely at your feet if your inventory is full.
 
 ## Preview
@@ -33,14 +34,14 @@ A BepInEx 6 IL2CPP code mod for **ZED ZONE** that makes foraging wild berries, h
 1. Install the third-party **[ZED ZONE Code Mod Loader](https://steamcommunity.com/sharedfiles/filedetails/?id=3834614258)** and run its `install.cmd` once (Code Mod Loader is not a mod by `druidqwerty`).
 2. Either:
    - Subscribe on **[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846246207)**, **or**
-   - Download `ZedZoneBountifulForage-1.0.0.zip` from [GitHub Releases](https://github.com/druidqwerty/ZedZoneBountifulForage/releases) and extract `BountifulForage/` into `<ZED ZONE>\Mods\`.
+   - Download `ZedZoneBountifulForage-1.0.1.zip` from [GitHub Releases](https://github.com/druidqwerty/ZedZoneBountifulForage/releases) and extract `BountifulForage/` into `<ZED ZONE>\Mods\`.
 3. Launch the game via Steam and press **`F11`** in-game to customize ranges at any time.
 
-## Verification (`v1.0.0`, ZED ZONE Patch `1.0.22`)
+## Verification (`v1.0.1`, ZED ZONE Patch `1.0.22`)
 
-- **Harmony patches:** `10/10` applied, `failed=0`, `Assembly-CSharp` `AssemblyRef` normalized to `0.0.0.0`, zero mod errors in `BepInEx\LogOutput.log` and `Player.log`.
+- **Harmony patches:** `11/11` applied, `failed=0`, `Assembly-CSharp` `AssemblyRef` normalized to `0.0.0.0`, zero mod errors in `BepInEx\LogOutput.log` and `Player.log`.
 - **Headless engine suite:** `34/34` PASS (`357` terrain attrs verified, `1000`-roll `3..7` inclusive bounds, independent per-resource bush rolls, Radiant Fruit hard protection under extreme `10–20` settings, RU/EN/ZH i18n coverage).
-- **Live graphical `Gaming` world suite (isolated save lab):** `15/15` PASS — real `TerrainObject_Plant.PickPlant`, `TerrainObject_Collectible.OnCollectActionFinish`, and `TerrainObject.GenerateDestroyedItems` calls verified against real player inventory & ground item deltas (Cranberry `+5`, Blueberry `+6`, Prunella `+5`, Ramie `+6`, **Radiant Fruit strictly `+1` under `12–20` preset**, Bush collect `+4/+4/+4`, Bush chop ON `+5/+5/+5`, Bush chop OFF vanilla `+2/+2/+2`), `attr.outputItemList` restored after every harvest, visual PNG verification of `F11` UI in `RU`/`EN`/`ZH` with `0` UI errors.
+- **Live graphical `Gaming` world suite (isolated save lab):** `18/18` PASS — real `TerrainObject_Plant.PickPlant`, `TerrainObject_Collectible.OnCollectActionFinish`, and `TerrainObject.GenerateDestroyedItems` calls verified against real inventory & ground deltas and live `SystemNotificationPanel` side toast counters (`[Cranberries] x5` → cumulative `x8`, `[Wood] x4`, `[Twig] x4`, `[Plant Fibre] x10`, **Radiant Fruit strictly `+1` / `repeat=1` under `12–20` preset**), `attr.outputItemList` restored after every harvest, visual PNG verification of side notifications and `F11` UI in `RU`/`EN`/`ZH` with `0` UI errors.
 - **Save-Guard:** `8,386 / 8,386` real `GameData` files unchanged byte-for-byte.
 
 ## My Mods for ZED ZONE
