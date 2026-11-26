@@ -1,0 +1,8 @@
+bin/
+obj/
+dist/
+tools/TestHarness/bin/
+tools/TestHarness/obj/
+tools/TestHarness/screenshots/
+*.user
+.vs/
