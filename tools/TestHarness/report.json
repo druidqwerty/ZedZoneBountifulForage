@@ -1,0 +1,179 @@
+{
+  "phase": "headless",
+  "gameVersion": "1.0.22",
+  "passed": 34,
+  "failed": 0,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "Patches.AppliedAtLeast10",
+      "ok": true,
+      "detail": "applied=10"
+    },
+    {
+      "name": "Patches.ZeroFailures",
+      "ok": true,
+      "detail": "failed=0"
+    },
+    {
+      "name": "GameDB.TerrainAttrsLoaded",
+      "ok": true,
+      "detail": "count=357"
+    },
+    {
+      "name": "GameDB.HasAttr_0",
+      "ok": true,
+      "detail": "en=bush, outCount=6"
+    },
+    {
+      "name": "GameDB.HasAttr_20",
+      "ok": true,
+      "detail": "en=ramie, outCount=4"
+    },
+    {
+      "name": "GameDB.HasAttr_21",
+      "ok": true,
+      "detail": "en=cranberry, outCount=1"
+    },
+    {
+      "name": "GameDB.HasAttr_22",
+      "ok": true,
+      "detail": "en=blue berry, outCount=1"
+    },
+    {
+      "name": "GameDB.HasAttr_23",
+      "ok": true,
+      "detail": "en=prunella, outCount=1"
+    },
+    {
+      "name": "GameDB.HasAttr_1000",
+      "ok": true,
+      "detail": "en=radiant fruit , outCount=1"
+    },
+    {
+      "name": "Classify.Bush",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Classify.Ramie",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Classify.Cranberry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Classify.Blueberry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Classify.Prunella",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Classify.RadiantFruitById",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Classify.RadiantFruitByItem",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Classify.TreeIgnored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Classify.CoconutTreeIgnored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Classify.FridgeIgnored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "RadiantFruit.NeverModifiedByAttrId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "RadiantFruit.NeverModifiedByItemId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Distribution.Berries3To7Inclusive",
+      "ok": true,
+      "detail": "min=3, max=7"
+    },
+    {
+      "name": "Distribution.BushIndependentPerResource",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "BushChop.OffReturnsNull",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "BushHand.StillWorksWhenChopOff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "BushChop.OnRolls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Category.BerriesOffReturnsNull",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MasterToggle.OffReturnsNull",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Range.NormalizeSwapped",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Range.ClampBounds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "I18n.RU.AllKeysPresent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "I18n.EN.AllKeysPresent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "I18n.ZH.AllKeysPresent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Config.ResetRestores3To7",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

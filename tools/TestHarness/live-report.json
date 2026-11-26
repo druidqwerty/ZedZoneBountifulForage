@@ -1,0 +1,84 @@
+{
+  "phase": "live-world",
+  "gameVersion": "1.0.22",
+  "passed": 15,
+  "failed": 0,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "Live.RuntimeGateReady",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "Live.PatchesZeroFailures",
+      "ok": true,
+      "detail": "applied=10, failed=0"
+    },
+    {
+      "name": "Live.CranberryExact5",
+      "ok": true,
+      "detail": "gained=5, attrListRestored=1/1"
+    },
+    {
+      "name": "Live.BlueberryDefault3To7",
+      "ok": true,
+      "detail": "gained=6, attrListRestored=1/1"
+    },
+    {
+      "name": "Live.Prunella4To6",
+      "ok": true,
+      "detail": "gained=5, attrListRestored=1/1"
+    },
+    {
+      "name": "Live.RamieExact6",
+      "ok": true,
+      "detail": "gained=6, attrListRestored=4/4"
+    },
+    {
+      "name": "Live.RadiantFruitStrictlyOne",
+      "ok": true,
+      "detail": "gained=1, origListCount=1, protectedSkips=1"
+    },
+    {
+      "name": "Live.BushCollectExact4Each",
+      "ok": true,
+      "detail": "wood=\u002B4, twig=\u002B4, fibre=\u002B4, attrListRestored=6/6"
+    },
+    {
+      "name": "Live.BushChopOnExact5Each",
+      "ok": true,
+      "detail": "wood=\u002B5, twig=\u002B5, fibre=\u002B5"
+    },
+    {
+      "name": "Live.BushChopOffVanilla2Each",
+      "ok": true,
+      "detail": "wood=\u002B2, twig=\u002B2, fibre=\u002B2"
+    },
+    {
+      "name": "Live.TelemetryPopulated",
+      "ok": true,
+      "detail": "events=9, lastAttr=22, lastTotal=6"
+    },
+    {
+      "name": "LiveUI.MenuOpenRU",
+      "ok": true,
+      "detail": "rect=(x:863.14, y:316.14, width:468.00, height:602.00), errors=0"
+    },
+    {
+      "name": "LiveUI.MenuOpenEN",
+      "ok": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "LiveUI.MenuOpenZH",
+      "ok": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "LiveUI.ClosedCleanly",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

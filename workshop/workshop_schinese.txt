@@ -1,0 +1,16 @@
+title=ZED ZONE: Bountiful Forage 1.0.0 — 浆果与灌木合理采集
+visibility=public
+description=[h1]浆果与灌木合理采集 (Bountiful Forage) 1.0.0[/h1]
+description=[b]特别应用户 6VaN4!K96 请求制作[/b]
+description=[url=https://boosty.to/lrgpp][img]https://raw.githubusercontent.com/druidqwerty/ZedZoneBountifulForage/89daa415a54ddf21e9c8bbd0754570c61960e23d/docs/banner.png[/img][/url]
+description=喜欢这个模组吗？欢迎在 Boosty 支持开发。
+description=让野外采集浆果、草药和灌木更合乎常理：采集一整丛浆果灌木不再只给 1 颗，而是按可自定义范围随机获得（默认 3–7 个）——同时严格保留辐射果实为原版 1 个。
+description=[h2]主要功能[/h2]
+description=[list][*]浆果灌木（酸果蔓、蓝莓）：默认随机获得 3–7 颗浆果（原版仅 1 颗），支持 1–30 自定义范围。[*]野生草药与苎麻（夏枯草、苎麻）：默认随机获得 3–7 个，支持自由开关与自定义范围。[*]普通灌木（木材、小木棍、植物纤维）：徒手采集时分别为三种材料独立随机 3–7 个；可选开关同样作用于砍伐灌木（树木和其他物体 100% 原版不变）。[*]辐射果实永久保护：辐射果实 (ID 1000) 已被硬编码排除，任何预设或配置文件均不会改动其产量，始终固定为原版 1 个。[*]游戏内设置菜单（F11）：显示最近采集记录、5 个快捷预设（1 原版 / 2–4 / 3–7 / 5–10 / 8–15）、三类独立开关与最小/最大滑块、RU/EN/ZH 语言切换，无需重启即时生效。[*]配置文件支持：所有参数与快捷键均同步保存在 BepInEx/config/com.druid.zedzone.bountifulforage.cfg 中；背包已满时多出的物品会自动安全掉落在脚下。[/list]
+description=[h2]安装说明[/h2]
+description=需要第三方 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3834614258]ZED ZONE Code Mod Loader[/url]（运行一次 install.cmd 后通过 Steam 启动游戏）。无需重置存档。已在 1.0.22 补丁下测试通过。
+description=[h2]我的 ZED ZONE 模组[/h2]
+description=[list][*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3836613312]ZED ZONE: Smart Companions[/url] — 智能队友、战术小队与基地物流。[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3843814457]ZED ZONE: Versatile Axes[/url] — 消防斧与多功能斧同时具备钝击、砍伐与挖掘效率。[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3844069315]ZED ZONE: Swift Crouch[/url] — 平衡的潜行移速优化与 F10 菜单。[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3844114022]ZED ZONE: Tactical Patrol Backpack Addon[/url] — 为原版战术巡逻背包 (ID 513) 提供多标签页扩展。[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3844189237]ZED ZONE: Expanded Portable Appliances[/url] — 扩展便携迷你冰箱与充电站容量至 20x26。[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3845644311]ZED ZONE: Russian Translation Pack (4 Mods in 1)[/url] — 社区模组俄语整合包。[/list]
+description=[url=https://github.com/druidqwerty/ZedZoneBountifulForage]GitHub 仓库、源代码与验证报告[/url]
+description=Mod ID: com.druid.zedzone.bountifulforage
+description=© 2026 druidqwerty. MIT License. Free and open source; AI-assisted code, direction and testing by druid.
