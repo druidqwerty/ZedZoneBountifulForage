@@ -1,4 +1,4 @@
-[![Support development](https://raw.githubusercontent.com/druidqwerty/ZedZoneBountifulForage/89daa415a54ddf21e9c8bbd0754570c61960e23d/docs/banner.png)](https://boosty.to/lrgpp)
+[![Support development](https://raw.githubusercontent.com/druidqwerty/ZedZoneBountifulForage/7df0538f579a9489f6d946da1f6d12d3f40782e9/docs/banner.png)](https://boosty.to/lrgpp)
 
 **Specially made by request for user: `6VaN4!K96`**
 

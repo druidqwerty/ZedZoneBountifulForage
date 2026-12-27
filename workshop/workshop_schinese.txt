@@ -2,7 +2,7 @@ title=ZED ZONE: Bountiful Forage 1.0.1 — 浆果与灌木合理采集
 visibility=public
 description=[h1]浆果与灌木合理采集 (Bountiful Forage) 1.0.1[/h1]
 description=[b]特别应用户 6VaN4!K96 请求制作[/b]
-description=[url=https://boosty.to/lrgpp][img]https://raw.githubusercontent.com/druidqwerty/ZedZoneBountifulForage/89daa415a54ddf21e9c8bbd0754570c61960e23d/docs/banner.png[/img][/url]
+description=[url=https://boosty.to/lrgpp][img]https://raw.githubusercontent.com/druidqwerty/ZedZoneBountifulForage/7df0538f579a9489f6d946da1f6d12d3f40782e9/docs/banner-zh.png[/img][/url]
 description=喜欢这个模组吗？欢迎在 Boosty 支持开发。
 description=让野外采集浆果、草药和灌木更合乎常理：采集一整丛浆果灌木不再只给 1 颗，而是按可自定义范围随机获得（默认 3–7 个）——同时严格保留辐射果实为原版 1 个。
 description=[h2]主要功能[/h2]

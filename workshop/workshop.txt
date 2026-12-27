@@ -4,7 +4,7 @@ title=ZED ZONE: Bountiful Forage 1.0.1
 visibility=public
 description=[h1]Bountiful Forage 1.0.1[/h1]
 description=[b]Specially made by request for user: 6VaN4!K96[/b]
-description=[url=https://boosty.to/lrgpp][img]https://raw.githubusercontent.com/druidqwerty/ZedZoneBountifulForage/89daa415a54ddf21e9c8bbd0754570c61960e23d/docs/banner.png[/img][/url]
+description=[url=https://boosty.to/lrgpp][img]https://raw.githubusercontent.com/druidqwerty/ZedZoneBountifulForage/7df0538f579a9489f6d946da1f6d12d3f40782e9/docs/banner.png[/img][/url]
 description=Enjoy the mod? Support development on Boosty.
 description=Makes foraging wild berries, herbs, and bushes logical: instead of getting only 1 berry from an entire bush, each plant yields a configurable random amount (default 3–7) — while strictly keeping Radiant Fruit at vanilla 1.
 description=[h2]What It Does[/h2]
